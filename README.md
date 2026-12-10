@@ -10,26 +10,11 @@ The core motivation is to overcome the communication bottleneck and mitigate the
 
 The physical communication layer consists of a Base Station (BS) equipped with $M$ antennas, a Reconfigurable Intelligent Surface (RIS) equipped with $N$ passive reflecting elements, and $K$ single-antenna edge users (clients) participating in the federated training process.
 
-```text
-       +-------------------+
-       |                   |
-       |   Base Station    | (M antennas)
-       |   (FL Server)     |
-       |                   |
-       +---------+---------+
-                 |
-                 | h_d (Direct Link) - often blocked or highly attenuated
-                 |
-                 v
-       +-------------------+        h_RU        +-------------------+
-       |                   | <----------------- |                   |
-       |   Edge Users      |                    |       RIS         | (N elements)
-       |   (K clients)     | -----------------> |                   |
-       +-------------------+                    +-------------------+
-                 ^                                        |
-                 |                                        |
-                 +----------------------------------------+
-                             h_BR (BS-RIS Link)
+```mermaid
+flowchart LR
+    UE["Edge Users\n(K Clients)"] -->|"Direct Link h_d\n(Often Blocked/Attenuated)"| BS["Base Station\n(M Antennas / FL Server)"]
+    UE -->|"h_RU"| RIS["Reconfigurable Intelligent Surface\n(N Passive Elements, Phase Matrix Φ)"]
+    RIS -->|"h_BR"| BS
 ```
 
 In typical mmWave scenarios, the direct link ($h_d$) might suffer from severe blockage. The RIS provides a controlled virtual line-of-sight (LoS) path, significantly enhancing the signal-to-noise ratio (SNR) for the selected clients.
@@ -69,8 +54,8 @@ This forms a mixed-integer non-linear programming (MINLP) problem, which we deco
 ### 3.2 Installation Steps
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/username/ris-assisted-wireless-fl.git
-   cd ris-assisted-wireless-fl
+   git clone https://github.com/dhyey-dumasia/RIS-Assisted-Wireless-Federated-Learning.git
+   cd RIS-Assisted-Wireless-Federated-Learning
    ```
 
 2. **Create a Python virtual environment:**
@@ -239,3 +224,12 @@ This research actively contributes to the United Nations Sustainable Development
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+
+## Author
+
+**Dhyey Dumasia**
+- GitHub: [@dhyey-dumasia](https://github.com/dhyey-dumasia)
+- Portfolio: [dhyeydumasia.netlify.app](https://dhyeydumasia.netlify.app/)
+- LinkedIn: [Dhyey Dumasia](https://www.linkedin.com/in/dhyey-dumasia-6b789931b/)
